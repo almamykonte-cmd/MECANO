@@ -30,6 +30,8 @@ Application B2B mobile-first pour les demandes de pièces automobiles entre gara
 
 5. Ouvrir `http://localhost:3000`, créer un compte garage ou vendeur, puis renseigner les spécialités du vendeur dans son espace.
 
+L’espace admin n’est pas affiché sur la page publique ni dans l’aperçu de démonstration. Pour créer une entrée discrète vers l’administration, renseigner `ADMIN_ENTRY_PATH` avec un slug aléatoire de 32 à 128 caractères URL-safe (sans `/`), puis redémarrer ou redéployer l’application. En production, ajouter cette variable dans les paramètres Vercel avant le déploiement et communiquer l’URL obtenue uniquement à l’administrateur. L’entrée discrète ne remplace pas la connexion : `/admin` et toute action d’administration restent protégés par le rôle admin.
+
 Pour la production, remplacer `NEXT_PUBLIC_SITE_URL` par l’URL HTTPS publiée et ajouter cette URL dans les redirections autorisées de Supabase Auth. L’aperçu de démonstration est désactivé en production si les variables Supabase manquent.
 
 Les comptes utilisent l’authentification e-mail/mot de passe de Supabase; le téléphone sert aux échanges professionnels. Si la confirmation e-mail est activée, définir dans le modèle « Confirm signup » de Supabase un lien vers `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/`, puis autoriser l’URL du site dans les redirections Auth.

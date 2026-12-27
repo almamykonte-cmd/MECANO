@@ -49,15 +49,6 @@ function PublicHome() {
             <Link className="role-link" href="/connexion">Connexion vendeur</Link>
           </div>
         </article>
-        <article className="panel role-card role-card-admin">
-          <div className="eyebrow">Pour l’administration</div>
-          <h2>Gérer demandes et vendeurs</h2>
-          <p className="muted">Traite les demandes ambiguës, oriente vers les vendeurs, vérifie les profils et suis les notifications manuelles.</p>
-          <div className="role-actions">
-            <Link className="button button-secondary" href="/admin">Ouvrir l’espace admin</Link>
-            <span className="small-help">Accès réservé aux comptes administrateur activés.</span>
-          </div>
-        </article>
       </section>
     </main>
   </>;

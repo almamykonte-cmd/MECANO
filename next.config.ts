@@ -2,6 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async rewrites() {
+    const entryPath = process.env.ADMIN_ENTRY_PATH;
+    if (!entryPath) return [];
+    if (!/^[A-Za-z0-9_-]{32,128}$/.test(entryPath)) {
+      throw new Error("ADMIN_ENTRY_PATH must contain 32 to 128 URL-safe characters.");
+    }
+    return [{ source: `/${entryPath}`, destination: "/admin" }];
+  },
   async headers() {
     return [{
       source: "/:path*",
