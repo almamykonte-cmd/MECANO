@@ -7,7 +7,13 @@ Application B2B mobile-first pour les demandes de pièces automobiles entre gara
 - Parcours garage, vendeur et admin en Next.js.
 - Avec Supabase configuré : comptes, demandes, routage automatique vers jusqu’à cinq vendeurs correspondants, réponses des vendeurs et traitement manuel des exceptions.
 - Sans variables Supabase : aperçu interactif avec données fictives clairement signalées. L’aperçu n’enregistre rien et n’envoie aucun message.
-- Les notifications WhatsApp sont manuelles pendant le pilote. Paiement, livraison et synchronisation de stock ne sont pas inclus.
+- Les sollicitations des vendeurs et l’envoi de leurs propositions aux garages restent manuels dans WhatsApp pendant le pilote. Paiement, livraison et synchronisation de stock ne sont pas inclus.
+
+## Parcours WhatsApp des garages
+
+Les garages déposent gratuitement leurs demandes via WhatsApp, sans création de compte ni e-mail. Le bouton de l’accueil ouvre une conversation avec un texte de demande prérempli; renseigner `NEXT_PUBLIC_WHATSAPP_NUMBER` au format international sans ponctuation dans `.env.local` et dans Vercel. Les vendeurs saisissent leur proposition dans leur espace, puis ouvrent WhatsApp avec le message prérempli pour l’envoyer au garage. L’envoi final reste manuel dans WhatsApp.
+
+La création automatique d’une demande structurée depuis un WhatsApp Flow et le renvoi automatique des réponses nécessitent encore une connexion à la WhatsApp Business Platform et des webhooks. Sans cette configuration Meta, le lien WhatsApp ouvre la conversation mais ne crée pas à lui seul une demande dans la base.
 
 ## Prérequis
 
@@ -28,7 +34,7 @@ Application B2B mobile-first pour les demandes de pièces automobiles entre gara
    pnpm dev
    ```
 
-5. Ouvrir `http://localhost:3000`, créer un compte garage ou vendeur, puis renseigner les spécialités du vendeur dans son espace.
+5. Ouvrir `http://localhost:3000` et créer un compte vendeur, puis renseigner ses spécialités. Le garage utilise le bouton WhatsApp une fois le numéro officiel configuré.
 
 L’espace admin n’est pas affiché sur la page publique ni dans l’aperçu de démonstration. Pour créer une entrée discrète vers l’administration, renseigner `ADMIN_ENTRY_PATH` avec un slug aléatoire de 32 à 128 caractères URL-safe (sans `/`), puis redémarrer ou redéployer l’application. En production, ajouter cette variable dans les paramètres Vercel avant le déploiement et communiquer l’URL obtenue uniquement à l’administrateur. L’entrée discrète ne remplace pas la connexion : `/admin` et toute action d’administration restent protégés par le rôle admin.
 

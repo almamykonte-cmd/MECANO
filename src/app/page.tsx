@@ -19,6 +19,8 @@ export default async function HomePage() {
 }
 
 function PublicHome() {
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
+  const whatsappMessage = "Bonjour Pièce Directe, je suis un garage et je souhaite rechercher une pièce. Véhicule : … Pièce : … Quartier : …";
   return <>
     <header className="landing-header">
       <Link className="wordmark" href="/">Pièce<span>Directe</span></Link>
@@ -27,17 +29,17 @@ function PublicHome() {
     <main className="landing-wrap">
       <section className="landing-hero">
         <div className="eyebrow">Pièces automobiles · Dakar</div>
-        <h1>Les garages formulent leurs demandes. Les vendeurs répondent.</h1>
-        <p className="landing-lead">Une plateforme professionnelle pour rechercher les pièces récentes ou difficiles à trouver, comparer les réponses et suivre chaque demande.</p>
+        <h1>Les garages demandent sur WhatsApp. Les vendeurs répondent.</h1>
+        <p className="landing-lead">Un parcours gratuit pour les garages : envoie ta demande sur WhatsApp et reçois les propositions des vendeurs sur le même numéro.</p>
       </section>
       <section className="landing-grid" aria-label="Choisir son espace professionnel">
         <article className="panel role-card">
           <div className="eyebrow">Pour les garages</div>
-          <h2>Rechercher une pièce</h2>
-          <p className="muted">Décris le véhicule et la pièce. Suis les vendeurs contactés et leurs propositions.</p>
+          <h2>Faire une demande gratuite</h2>
+          <p className="muted">Envoie les informations, une photo ou un vocal sur WhatsApp. Les réponses des vendeurs te reviennent sur WhatsApp.</p>
           <div className="role-actions">
-            <Link className="button button-primary" href="/inscription?role=garage">Créer un compte garage</Link>
-            <Link className="role-link" href="/connexion">Connexion garage</Link>
+            {whatsappNumber ? <a className="button button-primary" href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`} target="_blank" rel="noreferrer">Demander sur WhatsApp</a> : <span className="small-help">Le numéro WhatsApp sera bientôt disponible.</span>}
+            <span className="small-help">Aucun abonnement ni frais Pièce Directe pour le garage.</span>
           </div>
         </article>
         <article className="panel role-card">
