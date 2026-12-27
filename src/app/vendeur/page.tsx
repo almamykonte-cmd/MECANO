@@ -3,6 +3,15 @@ import { SiteHeader } from "@/components/site-header";
 import { StatusBadge, formatFcfa } from "@/components/status-badge";
 import { requireRole } from "@/lib/session";
 
+function formatResponseDelay(milliseconds: number) {
+  const minutes = Math.max(0, Math.round(milliseconds / 60_000));
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  const days = Math.floor(hours / 24);
+  if (days > 0) return `${days} j${hours % 24 ? ` ${hours % 24} h` : ""}`;
+  return `${hours} h`;
+}
+
 export default async function SellerPage({ searchParams }: { searchParams: Promise<{ message?: string }> }) {
   const { supabase, profile } = await requireRole("seller");
   const { message } = await searchParams;
@@ -18,8 +27,21 @@ export default async function SellerPage({ searchParams }: { searchParams: Promi
     if (data?.signedUrl) photoUrls.set(photo.request_id, data.signedUrl);
   }
   const requestRows = requests ?? [];
+  const responseMatches = (matches ?? []).filter((match) => match.responded_at);
+  const responseDurations = responseMatches
+    .map((match) => new Date(match.responded_at!).getTime() - new Date(match.created_at).getTime())
+    .filter((duration) => Number.isFinite(duration) && duration >= 0)
+    .sort((a, b) => a - b);
+  const middle = Math.floor(responseDurations.length / 2);
+  const medianResponseDelay = responseDurations.length
+    ? responseDurations.length % 2
+      ? responseDurations[middle]
+      : (responseDurations[middle - 1] + responseDurations[middle]) / 2
+    : null;
+  const responseRate = matches?.length ? Math.round((responseMatches.length / matches.length) * 100) : null;
 
   return <><SiteHeader profile={profile} /><main className="page-wrap"><div className="eyebrow">Espace vendeur · demandes ciblées</div><div className="page-heading"><div><h1>Demandes reçues</h1><p className="muted">Réponds avec les éléments que tu as pu vérifier.</p></div><span className="badge badge-ok">Dakar</span></div>{message && <div className="notice">{message}</div>}
+    <section className="panel activity-panel section-gap" aria-label="Mon activité récente"><div><h2>Mon activité récente</h2><p className="muted">Indicateurs calculés sur tes 60 dernières demandes reçues.</p></div><div className="activity-stats"><article className="activity-stat"><span>Demandes reçues</span><strong>{matches?.length ?? 0}</strong></article><article className="activity-stat"><span>Réponses envoyées</span><strong>{responseMatches.length}</strong></article><article className="activity-stat"><span>Taux de réponse</span><strong>{responseRate === null ? "—" : `${responseRate} %`}</strong></article><article className="activity-stat"><span>Délai médian</span><strong>{medianResponseDelay === null ? "—" : formatResponseDelay(medianResponseDelay)}</strong></article><article className="activity-stat"><span>Propositions envoyées</span><strong>{offers?.length ?? 0}</strong></article></div></section>
     <div className="columns"><section className="panel"><h2>Boîte de demandes</h2>{requestRows.length === 0 ? <div className="empty">Aucune demande ne correspond encore à ton profil. Renseigne tes spécialités pour recevoir des demandes ciblées.</div> : requestRows.map((request) => {
       const match = (matches ?? []).find((item) => item.request_id === request.id);
       const offer = (offers ?? []).find((item) => item.request_id === request.id);
