@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Allows CI and local production checks to avoid the active dev server's .next directory.
+  distDir: process.env.NEXT_BUILD_DIST_DIR ?? ".next",
   poweredByHeader: false,
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "7mb",
+    },
+  },
   async rewrites() {
     const entryPath = process.env.ADMIN_ENTRY_PATH;
     if (!entryPath) return [];

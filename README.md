@@ -11,9 +11,13 @@ Application B2B mobile-first pour les demandes de pièces automobiles entre gara
 
 ## Parcours WhatsApp des garages
 
-Les garages déposent gratuitement leurs demandes via WhatsApp, sans création de compte ni e-mail. Le bouton de l’accueil ouvre une conversation avec un texte de demande prérempli; renseigner `NEXT_PUBLIC_WHATSAPP_NUMBER` au format international sans ponctuation dans `.env.local` et dans Vercel. Les vendeurs saisissent leur proposition dans leur espace, puis ouvrent WhatsApp avec le message prérempli pour l’envoyer au garage. L’envoi final reste manuel dans WhatsApp.
+Les garages déposent gratuitement leurs demandes via WhatsApp, sans création de compte ni e-mail. L’accueil permet de préparer un message à partir du véhicule, de la pièce, de l’état souhaité et du quartier. Le garage relit le message et le confirme dans WhatsApp; une photo ou un vocal peut être joint dans la conversation. Renseigner `NEXT_PUBLIC_WHATSAPP_NUMBER` au format international sans ponctuation dans `.env.local` et dans Vercel.
 
-La création automatique d’une demande structurée depuis un WhatsApp Flow et le renvoi automatique des réponses nécessitent encore une connexion à la WhatsApp Business Platform et des webhooks. Sans cette configuration Meta, le lien WhatsApp ouvre la conversation mais ne crée pas à lui seul une demande dans la base.
+Les vendeurs voient les demandes qui leur sont adressées, enregistrent une proposition dans leur espace, puis ouvrent WhatsApp avec un message prérempli pour l’envoyer au garage. L’envoi final reste manuel. Le lien WhatsApp n’enregistre pas à lui seul la demande dans Supabase; l’import automatique et le renvoi automatique des réponses nécessitent une connexion à la WhatsApp Business Platform et des webhooks Meta.
+
+## Mise à jour de l’interface
+
+Cette mise à jour réutilise les comptes, les tables et le stockage Supabase existants; elle ne demande aucune migration SQL. Les photos du parcours connecté sont limitées à 6 Mo et conservées dans le bucket privé `request-photos`. La limite des Server Actions est réglée à 7 Mo pour permettre leur transmission, avec la validation de taille et de type conservée côté serveur.
 
 ## Prérequis
 
