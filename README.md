@@ -19,6 +19,7 @@ Application B2B mobile-first pour les demandes de pièces automobiles entre gara
 
 1. Créer un projet Supabase.
 2. Dans le SQL Editor, exécuter `supabase/migrations/202612260001_initial_schema.sql`.
+   Pour un projet déjà initialisé, exécuter aussi les migrations plus récentes dans `supabase/migrations/` dans l’ordre; elles ajoutent notamment les droits SQL nécessaires aux comptes authentifiés, en complément de RLS.
 3. Copier `.env.example` vers `.env.local` et renseigner l’URL du projet, la clé publishable et l’URL du site.
 4. Installer puis lancer :
 

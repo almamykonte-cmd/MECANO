@@ -295,5 +295,21 @@ with check (
   and (select public.is_current_garage_owner((storage.foldername(name))[1]::uuid))
 );
 
+-- Table privileges are required in addition to RLS policies. RLS limits each
+-- operation to the rows allowed above; these grants only make the API calls
+-- available to authenticated users so the policies can evaluate them.
+grant usage on schema public to authenticated;
+grant select, insert, update on table
+  public.organizations,
+  public.profiles,
+  public.seller_profiles,
+  public.part_requests,
+  public.request_matches,
+  public.offers,
+  public.request_photos,
+  public.request_events
+to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 -- To grant the first administrator after signup, run this in the Supabase SQL editor:
 -- update public.profiles set role = 'admin' where id = 'AUTH_USER_UUID';
